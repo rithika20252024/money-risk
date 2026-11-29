@@ -4,6 +4,7 @@ Serves the React + TypeScript Frontend and bridges Exasol Personal & Gemini Flas
 """
 
 import json
+import os
 import urllib.parse
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from typing import Dict, Any
@@ -201,4 +202,4 @@ def run_server(port=8000):
     httpd.serve_forever()
 
 if __name__ == "__main__":
-    run_server()
+    run_server(port=int(os.environ.get("PORT", "8000")))
