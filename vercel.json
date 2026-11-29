@@ -1,0 +1,18 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "reconguard": {
+      "root": ".",
+      "runtime": "container",
+      "entrypoint": "deployment/Dockerfile"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "reconguard"
+      }
+    }
+  ]
+}
